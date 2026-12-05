@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iere Flatpak</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fafafa; --fg: #1c1c1c; --box: #ececec; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161616; --fg: #e8e8e8; --box: #262626; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 16px; }
+  pre { background: var(--box); padding: .75rem 1rem; border-radius: 8px; overflow-x: auto; }
+  code { font-size: .9em; }
+  img { vertical-align: middle; }
+</style>
+</head>
+<body>
+<h1><img src="icon.png" width="48" height="48" alt=""> iere</h1>
+<p>A music player for Navidrome and the music on your computer. This is its Flatpak repository (two branches: <code>stable</code>, full releases and the default, and <code>beta</code>, test builds you opt in to).</p>
+<h2>Install</h2>
+<pre><code>flatpak install --user https://bjorkfan666.github.io/iere-flatpak/iere.flatpakref</code></pre>
+<p>Or add the repository first, then install:</p>
+<pre><code>flatpak remote-add --user --if-not-exists iere https://bjorkfan666.github.io/iere-flatpak/iere.flatpakrepo
+flatpak install --user iere io.github.bjorkfan666.iere</code></pre>
+<p>Its runtime comes from Flathub.</p>
+<h2>Beta (test builds)</h2>
+<p>The <code>beta</code> branch has test builds before they are released. To install the beta:</p>
+<pre><code>flatpak install --user https://bjorkfan666.github.io/iere-flatpak/iere-beta.flatpakref</code></pre>
+<p>If you already have the stable version, add the beta next to it and switch to it:</p>
+<pre><code>flatpak install --user iere io.github.bjorkfan666.iere//beta
+flatpak make-current --user io.github.bjorkfan666.iere beta</code></pre>
+<p>To go back to stable:</p>
+<pre><code>flatpak make-current --user io.github.bjorkfan666.iere stable
+flatpak uninstall --user io.github.bjorkfan666.iere//beta</code></pre>
+<h3>If iere came with your system (Pāura)</h3>
+<p>There iere's stable version is installed for the whole system. The beta command above installs the beta for you only, next to it, and from then on the launcher and <code>flatpak run</code> start the beta (your own apps come first). Both use the same settings and library folder (<code>~/.var/app/io.github.bjorkfan666.iere</code>). <code>flatpak update</code> updates both. To go back to the system's stable version:</p>
+<pre><code>flatpak uninstall --user io.github.bjorkfan666.iere//beta</code></pre>
+<h2>Signing key</h2>
+<p>Everything here is signed with the key "iere Flatpak repository", fingerprint:</p>
+<pre><code>390B1B32E58B0A4A8CC21BEADA689F1EAF9AB60C</code></pre>
+</body>
+</html>
